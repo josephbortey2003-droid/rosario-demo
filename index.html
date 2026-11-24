@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rosario Construction Services | Remodeling, Restoration &amp; Roofing in Lawrence &amp; Andover, MA</title>
+<meta name="description" content="Rosario Construction Services, Merrimack Valley and Greater Boston. Kitchen, bath and basement remodeling, water and fire damage restoration, roofing, siding, painting and general construction. Licensed and insured. 4.8 stars from 58 Google reviews. Free estimates. Se habla español.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap">
+<style>
+/* Rosario Construction — mixed references + their own brand:
+   Dunmore (Framer remodeling): full-bleed project hero with "free estimate" + phone, numbered service rows with photos.
+   Formwork (Framer construction): big editorial service type, calm spacing.
+   Cleaning Service template idea: drag before/after (their real storefront job).
+   Brand: their logo (navy + orange skyline), branded van, crew, "Licensed & Insured" banners, owner Jose Rosario.
+   US contractor standard: emergency strip, licensed & insured, free estimate form, service areas, gallery, reviews, insurance work.
+   Bilingual EN/ES (Lawrence/Merrimack Valley Latino market, Dominican owner). */
+:root {
+  --navy: #13284f; --navy-d: #0b1a36; --orange: #f07c22; --orange-d: #d4650f; --sky: #e9eef7;
+  --paper: #fafaf8; --ink: #141a26; --mute: #566074; --line: #e1e5ec;
+  --head: "Oswald", "Arial Narrow", sans-serif; --body: "Hind", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--body); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+section[id] { scroll-margin-top: 80px; }
+.wrap { max-width: 1220px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; margin: 0; line-height: 1.05; letter-spacing: .005em; text-transform: uppercase; }
+.demo { background: var(--navy-d); color: #c9d4ea; font-size: 13px; text-align: center; padding: 7px 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 var(--body); letter-spacing: .02em; padding: 17px 24px; border-radius: 4px; background: var(--orange); color: #fff; text-decoration: none; border: 0; cursor: pointer; transition: background .15s; }
+.btn:hover { background: var(--orange-d); }
+.btn.navy { background: var(--navy); } .btn.navy:hover { background: var(--navy-d); }
+.btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
+.btn svg { width: 19px; height: 19px; }
+.kick { display: block; font: 600 14px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--orange-d); margin-bottom: 12px; }
+
+/* emergency strip */
+.alert { background: var(--orange); color: #fff; font: 600 15.5px/1.3 var(--body); }
+.alert .wrap { display: flex; justify-content: center; align-items: center; gap: 12px; padding-block: 9px; flex-wrap: wrap; text-align: center; }
+.alert a { color: #fff; font-weight: 700; }
+
+header.top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 54px; height: 54px; object-fit: contain; }
+.brand b { display: block; font: 600 19px/1 var(--head); text-transform: uppercase; color: var(--navy); letter-spacing: .02em; }
+.brand small { display: block; font: 600 12px/1.2 var(--body); color: var(--orange-d); letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+.top nav { display: flex; align-items: center; gap: 22px; font: 600 16px/1 var(--body); }
+.top nav a:not(.btn) { text-decoration: none; }
+.top nav a:not(.btn):hover { color: var(--orange-d); }
+.top nav .btn { padding: 13px 18px; font-size: 15px; }
+.right { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 4px; overflow: hidden; }
+.lang button { font: 700 13.5px/1 var(--body); padding: 8px 10px; border: 0; background: #fff; color: var(--mute); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.menu-btn { display: none; background: var(--sky); border: 0; border-radius: 4px; padding: 11px 14px; font: 700 14px/1 var(--body); color: var(--navy); cursor: pointer; align-items: center; gap: 8px; }
+.menu-btn i { display: grid; gap: 4px; } .menu-btn i b { display: block; width: 16px; height: 2px; background: var(--navy); }
+.drop { display: none; position: fixed; left: 12px; right: 12px; z-index: 45; background: #fff; border-radius: 8px; box-shadow: 0 24px 50px rgba(11,26,54,.25); overflow: hidden; }
+.drop.open { display: block; }
+.drop a { display: block; padding: 16px 22px; font: 600 21px/1 var(--head); text-transform: uppercase; text-decoration: none; border-top: 1px solid var(--line); color: var(--navy); }
+.drop a:first-child { border-top: 0; }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(11,26,54,.4); }
+.scrim.open { display: block; }
+
+/* hero (Dunmore full-bleed) */
+.hero { position: relative; color: #fff; background: var(--navy-d); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,26,54,.92) 0%, rgba(11,26,54,.75) 45%, rgba(11,26,54,.25) 100%); }
+.hero .wrap { position: relative; z-index: 1; padding-block: clamp(70px, 10vw, 130px) clamp(60px, 8vw, 100px); }
+.hero .kick { color: #ffb47a; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 86px); max-width: 15ch; }
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero p { font-size: 20px; color: #d9e1f0; max-width: 46ch; margin: 18px 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.badges > span { font: 600 15px/1 var(--body); padding: 10px 14px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 4px; }
+.badges b { color: #ffb47a; }
+
+/* project strip right after hero (show the work early) */
+.strip { background: var(--navy); padding: 12px 0; overflow: hidden; }
+.strip .row { display: flex; gap: 12px; width: max-content; animation: roll 60s linear infinite; }
+.strip img { height: 170px; width: 136px; object-fit: cover; border-radius: 4px; }
+.strip:hover .row { animation-play-state: paused; }
+@keyframes roll { to { transform: translateX(-50%); } }
+
+section { padding-block: clamp(64px, 8vw, 104px); }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: end; margin-bottom: 38px; }
+.head h2 { font-size: clamp(38px, 5vw, 62px); color: var(--navy); }
+.head p { margin: 0; color: var(--mute); }
+
+/* services (Dunmore numbered rows) */
+.rows { border-top: 2px solid var(--navy); }
+.svc { display: grid; grid-template-columns: 150px 70px 1fr 1.1fr; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.svc img { width: 150px; height: 104px; object-fit: cover; border-radius: 4px; }
+.svc .n { font: 600 40px/1 var(--head); color: var(--orange); }
+.svc h3 { font-size: 26px; color: var(--navy); }
+.svc p { margin: 0; color: var(--mute); font-size: 17px; }
+
+/* before/after */
+.ba { background: var(--sky); }
+.ba .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; }
+.ba h2 { font-size: clamp(36px, 4.6vw, 56px); color: var(--navy); margin-bottom: 14px; }
+.ba p { color: var(--mute); }
+.cmp { position: relative; width: min(460px, 100%); aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; justify-self: center; box-shadow: 0 24px 50px rgba(11,26,54,.25); user-select: none; touch-action: pan-y; background: #ccc; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cmp .after { clip-path: inset(0 0 0 var(--x, 50%)); }
+.cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.cmp .knob { position: absolute; top: 50%; left: var(--x, 50%); width: 46px; height: 46px; border-radius: 50%; background: var(--orange); color: #fff; transform: translate(-50%, -50%); display: grid; place-items: center; font: 700 18px/1 var(--body); pointer-events: none; }
+.cmp .tag { position: absolute; top: 12px; font: 700 13px/1 var(--body); padding: 7px 10px; border-radius: 3px; background: rgba(11,26,54,.85); color: #fff; text-transform: uppercase; letter-spacing: .08em; }
+.cmp .tag.l { left: 12px; } .cmp .tag.r { right: 12px; background: var(--orange); }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+/* gallery */
+.gal { columns: 4 220px; column-gap: 12px; }
+.gal figure { margin: 0 0 12px; break-inside: avoid; position: relative; border-radius: 4px; overflow: hidden; }
+.gal figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(11,26,54,.85); color: #fff; font: 600 13px/1 var(--body); padding: 7px 10px; border-radius: 3px; }
+
+/* about Jose */
+.about { background: var(--navy); color: #fff; }
+.about .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
+.about .pic { position: relative; }
+.about .pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.about .pic .crew { position: absolute; right: -24px; bottom: -24px; width: 52%; aspect-ratio: 1; object-fit: cover; border: 6px solid var(--navy); border-radius: 6px; }
+.about h2 { font-size: clamp(36px, 4.6vw, 56px); margin-bottom: 18px; }
+.about blockquote { margin: 0 0 20px; font: 500 24px/1.4 var(--body); color: #fff; border-left: 4px solid var(--orange); padding-left: 18px; }
+.about p { color: #c9d4ea; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.facts div { background: rgba(255,255,255,.07); border-radius: 4px; padding: 14px; }
+.facts b { display: block; font: 600 28px/1 var(--head); color: var(--orange); }
+.facts span { font-size: 15px; color: #c9d4ea; }
+
+/* roof program */
+.roof { background: var(--orange); color: #fff; }
+.roof .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
+.roof h2 { font-size: clamp(34px, 4.4vw, 54px); }
+.roof p { font-size: 19px; margin: 12px 0 0; color: #fff3e8; }
+
+/* reviews */
+.rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rv-card { margin: 0; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 4px; padding: 24px; }
+.rv-card .st { color: var(--orange); letter-spacing: 3px; }
+.rv-card p { margin: 10px 0 12px; font-size: 17.5px; }
+.rv-card cite { font-style: normal; font: 600 14px/1 var(--body); color: var(--mute); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tags span { font: 600 14.5px/1 var(--body); padding: 9px 12px; border-radius: 3px; background: var(--sky); color: var(--navy); }
+
+/* estimate */
+.est .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: start; }
+.est h2 { font-size: clamp(36px, 4.6vw, 56px); color: var(--navy); margin-bottom: 14px; }
+.est .side p { color: var(--mute); }
+.areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.areas span { font: 600 14.5px/1 var(--body); padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 3px; background: #fff; }
+.contact { margin-top: 22px; display: grid; gap: 8px; font-size: 17px; }
+.contact a { color: var(--navy); font-weight: 700; }
+form.card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 28px; box-shadow: 0 20px 44px rgba(11,26,54,.08); min-width: 0; }
+.f { display: grid; gap: 7px; font: 600 15px/1.2 var(--body); margin-bottom: 15px; min-width: 0; }
+.f input, .f select, .f textarea { font: 400 17px/1.4 var(--body); padding: 13px 14px; border: 1.5px solid #cfd6e2; border-radius: 4px; background: var(--paper); color: var(--ink); width: 100%; }
+.f textarea { min-height: 90px; resize: vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: 2px solid var(--navy); border-color: var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chips span { display: inline-block; padding: 10px 13px; border-radius: 3px; border: 1.5px solid #cfd6e2; font: 600 15px/1 var(--body); background: var(--paper); }
+.chips input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.err { display: none; color: #b3261e; font: 700 15px/1.4 var(--body); margin: -4px 0 12px; }
+.err.show { display: block; }
+.fine { font-size: 14px; color: var(--mute); margin: 12px 0 0; }
+
+footer { background: var(--navy-d); color: #b9c4da; padding-block: 36px 110px; text-align: center; font-size: 15.5px; }
+footer img { width: 70px; height: 70px; margin: 0 auto 10px; background: #fff; border-radius: 6px; padding: 4px; }
+footer b { display: block; font: 600 22px/1.2 var(--head); text-transform: uppercase; color: #fff; margin-bottom: 6px; }
+.dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: none; gap: 8px; }
+.dock a { flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 16px/1 var(--body); padding: 16px 10px; border-radius: 4px; box-shadow: 0 10px 24px rgba(11,26,54,.35); }
+.dock .call { background: var(--navy); color: #fff; }
+.dock .bk { background: var(--orange); color: #fff; }
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .top nav { display: none; } .menu-btn { display: inline-flex; }
+  .head, .ba .grid, .about .grid, .roof .wrap, .est .grid { grid-template-columns: minmax(0, 1fr); }
+  .svc { grid-template-columns: 110px minmax(0, 1fr); gap: 6px 16px; }
+  .svc > * { min-width: 0; } .svc h3 { overflow-wrap: anywhere; }
+  .svc img { width: 110px; height: 90px; grid-row: span 3; }
+  .svc .n { font-size: 26px; }
+  .rgrid { grid-template-columns: minmax(0, 1fr); }
+  .about .pic { max-width: 420px; }
+  .about .pic .crew { right: -10px; }
+}
+@media (max-width: 640px) {
+  .brand img { width: 46px; height: 46px; } .brand b { font-size: 16px; } .brand small { display: none; }
+  .hero h1 { font-size: 42px; }
+  .hero p { font-size: 18px; }
+  .ctas .btn { flex: 1 1 100%; }
+  .strip img { height: 130px; width: 104px; }
+  .gal { columns: 2; column-gap: 8px; } .gal figure { margin-bottom: 8px; }
+  .facts { gap: 8px; } .facts div { padding: 10px; } .facts b { font-size: 22px; }
+  .two { grid-template-columns: 1fr; gap: 0; }
+  form.card { padding: 22px 16px; }
+  .dock { display: flex; }
+}
+@media (max-width: 420px) {
+  .brand { gap: 8px; } .brand img { width: 40px; height: 40px; }
+  .brand b { font-size: 14px; line-height: 1.1; max-width: 110px; }
+  .svc { grid-template-columns: 86px minmax(0, 1fr); gap: 4px 12px; } .svc img { width: 86px; height: 76px; } .svc h3 { font-size: 20px; } .svc p { font-size: 16px; }
+  .menu-btn span { display: none; } .menu-btn { padding: 11px 12px; }
+  .lang button { padding: 8px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></symbol>
+</defs></svg>
+
+<div class="demo" data-es="Sitio web de muestra hecho para Rosario Construction Services.">Demo website made for Rosario Construction Services.</div>
+<div class="alert"><div class="wrap"><span data-es="¿Daño por agua, hielo o fuego? Respuesta rápida, muchas veces el mismo día.">Water, ice-dam or fire damage? Fast response, often the same day.</span><a href="tel:+19787565556">(978) 756-5556</a></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Rosario Construction Services home"><img src="img/logo.webp" alt="" width="54" height="54"><span><b>Rosario Construction</b><small data-es="Con licencia y seguro">Licensed &amp; insured</small></span></a>
+  <nav aria-label="Primary"><a href="#services" data-es="Servicios">Services</a><a href="#work" data-es="Proyectos">Our work</a><a href="#about" data-es="Nosotros">About</a><a href="#reviews" data-es="Reseñas">Reviews</a><a class="btn" href="#estimate" data-es="Cotización gratis">Free estimate</a></nav>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drop"><i><b></b><b></b><b></b></i><span data-es="Menú">Menu</span></button>
+  </div>
+</div></header>
+<div class="scrim" id="scrim"></div>
+<nav class="drop" id="drop" aria-label="Menu"><a href="#estimate" data-es="Cotización gratis">Free estimate</a><a href="#services" data-es="Servicios">Services</a><a href="#work" data-es="Proyectos">Our work</a><a href="#about" data-es="Nosotros">About</a><a href="#reviews" data-es="Reseñas">Reviews</a></nav>
+
+<div class="hero" id="top">
+  <img src="img/hero.webp" alt="Open kitchen remodel with a dark island and new flooring" width="1200" height="900">
+  <div class="wrap">
+    <span class="kick rv" data-es="Merrimack Valley y Gran Boston">Merrimack Valley &amp; Greater Boston</span>
+    <h1 class="rv" data-es="Remodelamos, reparamos y <em>restauramos.</em>">We remodel, repair &amp; <em>restore.</em></h1>
+    <p class="rv" data-es="Cocinas, baños y sótanos, daños por agua y fuego, techos, siding y pintura. Un solo equipo, con licencia y seguro, de principio a fin.">Kitchens, baths and basements, water and fire damage, roofing, siding and painting. One licensed, insured crew from first visit to final walkthrough.</p>
+    <div class="ctas rv"><a class="btn" href="#estimate" data-es="Pida su cotización gratis">Get a free estimate</a><a class="btn ghost" href="tel:+19787565556"><svg aria-hidden="true"><use href="#ph"/></svg>(978) 756-5556</a></div>
+    <div class="badges rv"><span><b>★ 4.8</b> · <span data-es="58 reseñas en Google">58 Google reviews</span></span><span data-es="Con licencia y seguro">Licensed &amp; insured</span><span>Se habla español</span></div>
+  </div>
+</div>
+
+<div class="strip" aria-label="Recent projects"><div class="row" id="strip"></div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><div><span class="kick rv" data-es="Lo que hacemos">What we do</span><h2 class="rv" data-es="Servicios">Services</h2></div><p class="rv" data-es="Desde un baño nuevo hasta reparar los daños de una tubería rota, lo hacemos con nuestro propio equipo.">From a new bathroom to repairing the damage from a burst pipe, our own crew does the work.</p></div>
+  <div class="rows">
+    <article class="svc rv"><img src="img/p_kitchen1.webp" alt="Remodeled kitchen with wood island top" loading="lazy"><span class="n">01</span><h3 data-es="Remodelación de cocinas">Kitchen remodeling</h3><p data-es="Gabinetes, encimeras, pisos e iluminación, planeados para su familia.">Cabinets, counters, floors and lighting, planned around how your family lives.</p></article>
+    <article class="svc rv"><img src="img/p_shower2.webp" alt="New tiled walk-in shower with glass door" loading="lazy"><span class="n">02</span><h3 data-es="Baños">Bathrooms</h3><p data-es="Duchas de azulejo, tocadores y baños completos.">Tiled showers, vanities and full bathroom renovations.</p></article>
+    <article class="svc rv"><img src="img/p_basement.webp" alt="Finished living space in a remodeled home" loading="lazy"><span class="n">03</span><h3 data-es="Sótanos y remodelación completa">Basements &amp; whole homes</h3><p data-es="Convertimos sótanos en espacios de vida, con dormitorios y baños.">Basements turned into living space, with bedrooms and bathrooms, and full multi-family remodels.</p></article>
+    <article class="svc rv"><img src="img/p_dining.webp" alt="Restored room with refinished hardwood floors" loading="lazy"><span class="n">04</span><h3 data-es="Restauración por agua y fuego">Water &amp; fire restoration</h3><p data-es="Tuberías rotas, represas de hielo y fuego: limpiamos, reparamos y reconstruimos.">Burst pipes, ice dams and fire: we clean up, repair and rebuild.</p></article>
+    <article class="svc rv"><img src="img/p_siding.webp" alt="House with new blue siding" loading="lazy"><span class="n">05</span><h3 data-es="Techos y siding">Roofing &amp; siding</h3><p data-es="Techos nuevos, reparaciones y siding que protege su casa.">New roofs, repairs, snow and ice removal, and siding that protects your home.</p></article>
+    <article class="svc rv"><img src="img/after.webp" alt="Renovated storefront with new windows" loading="lazy"><span class="n">06</span><h3 data-es="Pintura y construcción general">Painting &amp; general construction</h3><p data-es="Pintura interior y exterior, demolición, locales comerciales y más.">Interior and exterior painting, demolition, storefronts and commercial fit-outs.</p></article>
+  </div>
+</div></section>
+
+<section class="ba"><div class="wrap grid">
+  <div class="rv">
+    <span class="kick" data-es="Antes y después">Before &amp; after</span>
+    <h2 data-es="Un local, transformado">A storefront, transformed</h2>
+    <p data-es="Fachada nueva, ventanas y entrada para un local comercial. Arrastre para comparar.">New front, windows and entrance for a commercial storefront. Drag the slider to compare.</p>
+  </div>
+  <div class="rv" style="display:grid">
+    <div class="cmp" id="cmp" style="--x:50%">
+      <img src="img/before.webp" alt="Storefront before renovation">
+      <img class="after" src="img/after.webp" alt="Storefront after renovation">
+      <span class="tag l" data-es="Antes">Before</span><span class="tag r" data-es="Después">After</span>
+      <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
+      <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Drag to compare before and after">
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><div><span class="kick rv" data-es="Trabajos recientes">Recent work</span><h2 class="rv" data-es="Nuestro trabajo">Our work</h2></div><p class="rv" data-es="Fotos reales de nuestros proyectos en Massachusetts.">Real photos from our projects across Massachusetts.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="roof"><div class="wrap">
+  <div class="rv"><h2 data-es="Programa de techo nuevo">New roof replacement program</h2><p data-es="Obtenga un techo nuevo sin costo, si califica. Pregúntenos cómo funciona el programa.">Get a new roof at no cost, if you qualify. Ask us how the program works.</p></div>
+  <div class="rv"><a class="btn navy" href="#estimate" data-es="Ver si califico">See if I qualify</a></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap grid">
+  <div class="pic rv"><img src="img/jose.webp" alt="Jose Rosario, owner of Rosario Construction Services" loading="lazy"><img class="crew" src="img/crew.webp" alt="The Rosario Construction crew" loading="lazy"></div>
+  <div>
+    <span class="kick rv" style="color:#ffb47a" data-es="Conozca al dueño">Meet the owner</span>
+    <h2 class="rv">Jose Rosario</h2>
+    <blockquote class="rv" data-es="&quot;Empecé solo, con una van vieja. Hoy somos todo este gran equipo que hace posible Rosario Construction.&quot;">"Started myself and an old beat-up van. Now it's me and all these great people that make Rosario Construction possible."</blockquote>
+    <p class="rv" data-es="Somos un contratista general con licencia y seguro. Compañías de restauración como ServPro nos recomiendan para reparar daños por agua y hielo, y nuestros clientes destacan nuestra puntualidad y atención al detalle.">We're a licensed and insured general contractor. Restoration companies like ServPro recommend us for water and ice-dam repairs, and our clients keep mentioning our punctuality and attention to detail.</p>
+    <div class="facts rv"><div><b>4.8★</b><span data-es="58 reseñas">58 reviews</span></div><div><b>7+</b><span data-es="años de trabajo">years in business</span></div><div><b>EN/ES</b><span data-es="hablamos su idioma">we speak your language</span></div></div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><div><span class="kick rv" data-es="Lo que dicen los clientes">What clients say</span><h2 class="rv" data-es="4.8 estrellas en Google">4.8 stars on Google</h2></div><p class="rv" data-es="De 58 reseñas.">From 58 reviews.</p></div>
+  <div class="rgrid">
+    <figure class="rv-card rv"><div class="st">★★★★★</div><p data-es="&quot;Terminaron nuestro sótano y no podríamos estar más contentos: dos dormitorios, sala y baño para nuestra familia.&quot;">"Rosario Construction finished our basement and we couldn't be more pleased. They turned the space into a beautiful, functional living area for our family, adding 2 bedrooms, a living room and a bathroom."</p><cite data-es="Remodelación de sótano">Basement remodel</cite></figure>
+    <figure class="rv-card rv"><div class="st">★★★★★</div><p data-es="&quot;Tuvimos represas de hielo con filtraciones. ServPro nos recomendó a Rosario: Jose respondió rápido y su equipo vino el mismo día.&quot;">"We had ice dams that led to leaking in our kitchen and bathroom. ServPro recommended Rosario Construction. Jose responded very quickly and had his team out the same day."</p><cite data-es="Represas de hielo">Ice dam &amp; roof</cite></figure>
+    <figure class="rv-card rv"><div class="st">★★★★★</div><p data-es="&quot;Una experiencia fantástica: profesionales, comunicativos y comprometidos con un trabajo de alta calidad.&quot;">"A fantastic experience. From the very beginning they were professional, communicative and committed to delivering high-quality work."</p><cite data-es="Cliente de remodelación">Remodeling client</cite></figure>
+  </div>
+  <div class="tags rv"><span data-es="Puntualidad (9)">Punctuality (9)</span><span data-es="Personal experto (6)">Knowledgeable staff (6)</span><span data-es="Atención al detalle (5)">Attention to detail (5)</span><span data-es="Remodelación de sótanos (4)">Basement remodeling (4)</span><span data-es="Reparación de daños por agua (3)">Water damage repair (3)</span></div>
+</div></section>
+
+<section class="est" id="estimate" style="background:#fff"><div class="wrap grid">
+  <div class="side">
+    <span class="kick rv" data-es="Cotización gratis">Free estimate</span>
+    <h2 class="rv" data-es="Cuéntenos de su proyecto">Tell us about your project</h2>
+    <p class="rv" data-es="Envíe los detalles y le llamamos para coordinar una visita. Sin compromiso.">Send the details and we'll call you to set up a visit. No obligation.</p>
+    <div class="areas rv"><span>Lawrence</span><span>Andover</span><span>Merrimack Valley</span><span data-es="Gran Boston">Greater Boston</span></div>
+    <div class="contact rv"><span><span data-es="Llame o envíe texto:">Call or text:</span> <a href="tel:+19787565556">(978) 756-5556</a></span><span>Instagram: <a href="https://www.instagram.com/rcsboston/" target="_blank" rel="noopener">@rcsboston</a></span></div>
+  </div>
+  <form class="card rv" id="form" novalidate>
+    <div class="f"><span data-es="¿Qué necesita?">What do you need?</span><div class="chips" role="group">
+      <label><input type="radio" name="job" value="Remodel (kitchen/bath/basement)" checked><span data-es="Remodelación">Remodel</span></label>
+      <label><input type="radio" name="job" value="Water / fire damage"><span data-es="Daño por agua/fuego">Water / fire damage</span></label>
+      <label><input type="radio" name="job" value="Roofing / siding"><span data-es="Techo / siding">Roof / siding</span></label>
+      <label><input type="radio" name="job" value="Painting / other"><span data-es="Pintura / otro">Painting / other</span></label></div></div>
+    <div class="two">
+      <label class="f"><span data-es="Su nombre">Your name</span><input name="name" autocomplete="name"></label>
+      <label class="f"><span data-es="Pueblo o ciudad">Town</span><input name="town" placeholder="Lawrence"></label>
+    </div>
+    <label class="f"><span data-es="Cuéntenos un poco más">Tell us a bit more</span><textarea name="note" data-es-ph="Ej.: remodelar baño de 5x8, ducha nueva" placeholder="e.g. 5x8 bathroom remodel, new walk-in shower"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%" data-es="Enviar por texto">Send by text message</button>
+    <p class="fine" data-es="Su solicitud se abre en su app de mensajes, lista para enviar.">Your request opens in your texting app, ready to send.</p>
+  </form>
+</div></section>
+
+<footer><img src="img/logo.webp" alt="Rosario Construction Services logo"><b>Rosario Construction Services</b><span data-es="Contratista general con licencia y seguro · Merrimack Valley y Gran Boston">Licensed &amp; insured general contractor · Merrimack Valley &amp; Greater Boston</span><br><a href="tel:+19787565556" style="color:#fff">(978) 756-5556</a> · <a href="https://www.instagram.com/rcsboston/" target="_blank" rel="noopener" style="color:#fff">@rcsboston</a></footer>
+<div class="dock"><a class="call" href="tel:+19787565556" data-es="Llamar">Call</a><a class="bk" href="#estimate" data-es="Cotización gratis">Free estimate</a></div>
+
+<script>
+(() => {
+  const PHONE = '+19787565556';
+  const G = [['p_kitchen2','Kitchen','Cocina'],['p_shower1','Shower','Ducha'],['p_stairs','Staircase & floors','Escalera y pisos'],['p_bath2','Bathroom','Baño'],['p_floor','Hardwood floors','Pisos de madera'],['p_office','Commercial space','Local comercial'],['p_shower3','Bath & shower','Baño y ducha'],['p_kitchen3','Kitchen','Cocina'],['p_stair2','Stairs','Escaleras'],['p_bath1','Half bath','Medio baño'],['p_siding','Siding','Siding'],['p_basement','3-family remodel','Remodelación 3 familias']];
+  // language
+  let lang = 'en';
+  try { lang = localStorage.getItem('rcs-lang') || 'en'; } catch (e) {}
+  const gal = document.getElementById('gal'), strip = document.getElementById('strip');
+  function paint() {
+    gal.innerHTML = G.map(([f, en, es]) => '<figure class="rv in"><img src="img/' + f + '.webp" alt="' + en + ' by Rosario Construction" loading="lazy"><figcaption>' + (lang === 'es' ? es : en) + '</figcaption></figure>').join('');
+  }
+  strip.innerHTML = (G.map(([f, en]) => '<img src="img/' + f + '.webp" alt="" loading="lazy">').join('')).repeat(2);
+  const nodes = [...document.querySelectorAll('[data-es]')];
+  nodes.forEach(n => { n.dataset.en = n.innerHTML; });
+  const ph = document.querySelector('[data-es-ph]'); ph.dataset.enPh = ph.placeholder;
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    nodes.forEach(n => { n.innerHTML = l === 'es' ? n.dataset.es : n.dataset.en; });
+    ph.placeholder = l === 'es' ? ph.dataset.esPh : ph.dataset.enPh;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    try { localStorage.setItem('rcs-lang', l); } catch (e) {}
+    paint();
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+  setLang(lang);
+  // before/after
+  const cmp = document.getElementById('cmp'), r = document.getElementById('cmpR');
+  r.oninput = () => cmp.style.setProperty('--x', r.value + '%');
+  // reveal + menu
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .06 }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  const btn = document.getElementById('menuBtn'), drop = document.getElementById('drop'), scrim = document.getElementById('scrim'), head = document.querySelector('header.top');
+  const close = () => { drop.classList.remove('open'); scrim.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.onclick = () => { const o = !drop.classList.contains('open'); drop.style.top = (head.getBoundingClientRect().bottom + 6) + 'px'; drop.classList.toggle('open', o); scrim.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+  scrim.onclick = close; drop.querySelectorAll('a').forEach(a => a.onclick = close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  // estimate -> SMS
+  const f = document.getElementById('form'), err = document.getElementById('err');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.name.value.trim()) { err.textContent = lang === 'es' ? 'Por favor escriba su nombre.' : 'Please add your name.'; err.classList.add('show'); return; }
+    err.classList.remove('show');
+    const L = lang === 'es'
+      ? ['Hola Rosario Construction, quisiera una cotización gratis.', 'Trabajo: ' + f.querySelector('input[name=job]:checked').nextElementSibling.textContent, 'Nombre: ' + f.name.value.trim()]
+      : ['Hi Rosario Construction, I would like a free estimate.', 'Job: ' + f.querySelector('input[name=job]:checked').value, 'Name: ' + f.name.value.trim()];
+    if (f.town.value.trim()) L.push((lang === 'es' ? 'Ciudad: ' : 'Town: ') + f.town.value.trim());
+    if (f.note.value.trim()) L.push((lang === 'es' ? 'Detalles: ' : 'Details: ') + f.note.value.trim());
+    location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(L.join('\n'));
+  });
+})();
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/rosario-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
